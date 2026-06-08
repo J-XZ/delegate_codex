@@ -1,0 +1,5 @@
+interface:
+  display_name: "委派·整理提交"
+  short_description: "清理临时文件并以中文消息提交，不执行 push。"
+policy:
+  allow_implicit_invocation: false

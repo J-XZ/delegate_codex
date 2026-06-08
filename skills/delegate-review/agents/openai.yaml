@@ -1,0 +1,5 @@
+interface:
+  display_name: "委派·成果审查"
+  short_description: "审查 worker 修改与测试结果，续派下一轮或回复「无需修改」。"
+policy:
+  allow_implicit_invocation: false

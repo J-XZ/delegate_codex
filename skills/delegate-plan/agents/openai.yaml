@@ -1,0 +1,5 @@
+interface:
+  display_name: "委派·任务规划"
+  short_description: "创建英文计划与 worker 指令，并以中文翻译回复供审阅。"
+policy:
+  allow_implicit_invocation: false
