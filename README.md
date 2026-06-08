@@ -30,7 +30,7 @@ It creates:
 /tmp/work_<task_suffix>.md
 ```
 
-Both files are written in English. The chat reply is a Chinese translation of the worker prompt so non-native English speakers can review it before handing it to a worker agent.
+Both files are written in English. The chat reply includes a Chinese translation for review and an English **Worker Execution Command** block for a new worker session.
 
 ### `delegate-review`（委派·成果审查）
 
@@ -50,7 +50,7 @@ It verifies the repository diff, reports, and test artifacts. If more worker act
 /tmp/work_<task_suffix>.md
 ```
 
-The chat reply is a Chinese translation. If no further work is needed, it replies exactly:
+The chat reply includes a Chinese translation and an English Worker Execution Command when more work is needed. If no further work is needed, it replies exactly:
 
 ```text
 无需修改
@@ -124,6 +124,43 @@ $delegate-review
 $delegate-commit
 ```
 
+## Worker Handoff
+
+After `delegate-plan` or `delegate-review` (when more work is needed), the chat reply ends with an English **Worker Execution Command** block. Copy that block into a new worker agent session in the target repository.
+
+Typical flow:
+
+```text
+1. $delegate-plan        -> review Chinese translation + copy English Worker Execution Command
+2. new worker session    -> paste the English command, worker edits/tests
+3. $delegate-review      -> review results; copy next English command if needed
+4. repeat 2-3 until 无需修改
+5. $delegate-commit      -> clean and commit
+```
+
+Example worker command shape (actual suffix and repo path are filled in by the skill):
+
+```text
+task_suffix=trace_e2e
+
+You are the worker agent. Read and execute in order:
+1. /tmp/PLAN_trace_e2e.md
+2. /tmp/work_trace_e2e.md
+3. Relevant AGENTS.md and project docs in /path/to/repo
+
+Rules:
+- Implement and test per /tmp/work_trace_e2e.md only.
+- Never write /tmp/PLAN_trace_e2e.md or /tmp/work_trace_e2e.md.
+- Write your English report to /tmp/WORKER_REPORT_trace_e2e.md.
+- Put test logs and artifacts under /tmp/trace_e2e/ and list exact paths in the report.
+- Use git status and git diff only; do not git add, commit, or push.
+- Report honest per-item status: Done / Partial / Blocked / Not Started.
+```
+
+```bash
+cd /path/to/repo && task_suffix=trace_e2e
+```
+
 ## Example
 
 Planning:
@@ -193,7 +230,7 @@ delegate-plan
 /tmp/work_<task_suffix>.md
 ```
 
-这两个文件都使用英文。对话中的回复是 worker prompt 的中文翻译，方便非英语母语者先审阅，再交给 worker agent 执行。
+这两个文件都使用英文。对话回复包含中文翻译供审阅，以及英文 **Worker Execution Command**（可直接复制到 worker 会话）。
 
 ### `delegate-review`（委派·成果审查）
 
@@ -213,7 +250,7 @@ delegate-plan
 /tmp/work_<task_suffix>.md
 ```
 
-对话中的回复是中文翻译。如果不需要继续修改，它只返回：
+若还需继续修改，对话回复包含中文翻译和英文 Worker Execution Command。如果不需要继续修改，它只返回：
 
 ```text
 无需修改
@@ -285,6 +322,20 @@ policy:
 $delegate-plan
 $delegate-review
 $delegate-commit
+```
+
+## 工作者交接
+
+`delegate-plan` 或 `delegate-review`（仍需继续时）会在对话末尾输出英文 **Worker Execution Command**。复制该块到目标仓库的新 worker 会话即可执行。
+
+典型流程：
+
+```text
+1. $delegate-plan        -> 审阅中文翻译 + 复制英文 Worker Execution Command
+2. 新建 worker 会话      -> 粘贴命令，worker 修改/测试
+3. $delegate-review      -> 审查结果；如需继续则复制下一轮命令
+4. 重复 2-3 直到返回 无需修改
+5. $delegate-commit      -> 清理并提交
 ```
 
 ## 示例
