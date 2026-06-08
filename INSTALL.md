@@ -26,7 +26,7 @@ Skills are installed to:
 $HOME/.agents/skills/
 ```
 
-The script overwrites existing same-name skills on every run and is safe to run multiple times. Each run mirrors `skills/` exactly, including removal of stale files from prior installs. Legacy `architect-*` skills are removed automatically.
+The script overwrites existing same-name skills on every run and is safe to run multiple times. Each run mirrors `skills/` exactly, including removal of stale files from prior installs.
 
 ## Options
 

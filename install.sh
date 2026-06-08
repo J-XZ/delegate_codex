@@ -14,12 +14,6 @@ SKILL_NAMES=(
   "$COMMIT_SKILL_NAME"
 )
 
-LEGACY_SKILL_NAMES=(
-  "architect-plan-prompt"
-  "architect-review-next-prompt"
-  "architect-commit"
-)
-
 BACKUP_EXISTING=0
 QUIET=0
 
@@ -163,13 +157,6 @@ install_skill() {
 
 info "Preparing user-level Codex skills directory: $INSTALL_ROOT"
 mkdir -p "$INSTALL_ROOT"
-
-for skill_name in "${LEGACY_SKILL_NAMES[@]}"; do
-  if [[ -e "$INSTALL_ROOT/$skill_name" ]]; then
-    info "Removing legacy skill: $INSTALL_ROOT/$skill_name"
-    rm -rf "$INSTALL_ROOT/$skill_name"
-  fi
-done
 
 for skill_name in "${SKILL_NAMES[@]}"; do
   install_skill "$skill_name"
