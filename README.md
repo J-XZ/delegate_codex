@@ -60,9 +60,9 @@ The chat reply includes a Chinese translation and an English Worker Execution Co
 
 Use this only when you explicitly want a commit.
 
-It cleans obvious temporary files and worker-report drafts, checks git status/diff/submodules, then commits with a Chinese `git commit -m` message.
+It reads suffixed `/tmp` handoff files for context only, deletes multi-round delegation test artifacts under `/tmp`, cleans obvious repository temporary files, checks git status/diff/submodules, then commits with a Chinese `git commit -m` message.
 
-It never runs `git push`.
+It never writes files under `/tmp`. It never runs `git push`.
 
 ## File Protocol
 
@@ -194,7 +194,7 @@ Clean useless temporary files and commit current changes with a Chinese git comm
 ## Safety
 
 - Planning and review skills must not commit.
-- Commit skill must not push.
+- Commit skill must not write under `/tmp` or push.
 - Worker agents must not write PLAN or work files.
 - Worker agents must write reports and test artifacts to suffixed `/tmp` paths.
 - Submodule dirtiness must be checked before commit.
@@ -260,9 +260,9 @@ delegate-plan
 
 只在你明确要求提交代码时使用。
 
-它会清理明显的临时文件和 worker 临时报告，检查 git status、diff 和子模块状态，然后用中文 `git commit -m` 提交。
+它只读取 `/tmp` 下的委派交接文件作上下文，删除多轮测试产生的 `/tmp` 临时产物，清理仓库内明显临时文件，检查 git status、diff 和子模块状态，然后用中文 `git commit -m` 提交。
 
-它永远不执行 `git push`。
+它不在 `/tmp` 下写入任何文件，也永远不执行 `git push`。
 
 ## 文件协议
 
@@ -371,7 +371,7 @@ Clean useless temporary files and commit current changes with a Chinese git comm
 ## 安全约束
 
 - 规划和审查 skills 禁止提交。
-- 提交 skill 禁止 push。
+- 提交 skill 禁止写 `/tmp`，禁止 push。
 - worker agent 禁止写 PLAN 和 work 文件。
 - worker agent 必须把报告和测试产物写入带 suffix 的 `/tmp` 路径。
 - 提交前必须检查子模块脏状态。

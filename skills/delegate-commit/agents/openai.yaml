@@ -1,5 +1,5 @@
 interface:
   display_name: "委派·整理提交"
-  short_description: "清理临时文件并以中文消息提交，不执行 push。"
+  short_description: "清理 /tmp 委派产物与仓库临时文件，以中文消息提交；不写 /tmp，不 push。"
 policy:
   allow_implicit_invocation: false
