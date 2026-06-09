@@ -58,6 +58,11 @@ You are the worker agent. Read and execute in order:
 2. /tmp/work_<suffix>.md
 3. Relevant AGENTS.md and project docs in <repo_root>
 
+Fresh-read rule (mandatory before any edit or test):
+- Use your Read tool to load the current on-disk contents of every path above and every repo file you will touch.
+- Do not rely on conversation memory, prior-session summaries, or cached understanding—even if you read the same file earlier in this session or a previous one.
+- PLAN and work files may have been updated by the supervisor since your last round; always re-read them.
+
 Rules:
 - Implement and test per /tmp/work_<suffix>.md only.
 - Never write /tmp/PLAN_<suffix>.md or /tmp/work_<suffix>.md.
@@ -88,8 +93,9 @@ The next English worker prompt in `/tmp/work_<suffix>.md` must be:
 
 The prompt must also require the worker to:
 
+- **Step 0 — Fresh read (mandatory)**: before any edit or test, use the Read tool to load the current on-disk contents of `/tmp/PLAN_<suffix>.md`, `/tmp/work_<suffix>.md`, repo-root `AGENTS.md`, and every nested doc or source file listed in the prompt (exact paths). Do not use conversation memory, prior-session summaries, or earlier-turn recall—even for files already discussed in chat. PLAN and work files may have changed since the last round.
 - Honestly report actual completion status for each requirement: Done / Partial / Blocked / Not Started.
 - Never claim full completion when work remains.
-- List exact artifact paths in `/tmp/WORKER_REPORT_<suffix>.md`.
+- List exact artifact paths and a **Files re-read** path list in `/tmp/WORKER_REPORT_<suffix>.md`.
 
 Keep the review chat reply concise. Keep the worker prompt detailed, concrete, and task-focused.

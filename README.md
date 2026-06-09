@@ -148,6 +148,10 @@ You are the worker agent. Read and execute in order:
 2. /tmp/work_trace_e2e.md
 3. Relevant AGENTS.md and project docs in /path/to/repo
 
+Fresh-read rule (mandatory before any edit or test):
+- Use your Read tool to load the current on-disk contents of every path above and every repo file you will touch.
+- Do not rely on conversation memory, prior-session summaries, or cached understanding.
+
 Rules:
 - Implement and test per /tmp/work_trace_e2e.md only.
 - Never write /tmp/PLAN_trace_e2e.md or /tmp/work_trace_e2e.md.
@@ -196,6 +200,7 @@ Clean useless temporary files and commit current changes with a Chinese git comm
 - Planning and review skills must not commit.
 - Commit skill must not write under `/tmp` or push.
 - Worker agents must not write PLAN or work files.
+- Worker agents must re-read handoff files and project docs from disk (Read tool) before acting; do not reuse conversation memory.
 - Worker agents must write reports and test artifacts to suffixed `/tmp` paths.
 - Submodule dirtiness must be checked before commit.
 - Temporary files should be deleted only when their purpose is clear.
@@ -373,6 +378,7 @@ Clean useless temporary files and commit current changes with a Chinese git comm
 - 规划和审查 skills 禁止提交。
 - 提交 skill 禁止写 `/tmp`，禁止 push。
 - worker agent 禁止写 PLAN 和 work 文件。
+- worker agent 必须用 Read 工具从磁盘重读交接文件与项目文档，不得复用对话记忆。
 - worker agent 必须把报告和测试产物写入带 suffix 的 `/tmp` 路径。
 - 提交前必须检查子模块脏状态。
 - 只删除可以确认用途的临时文件。
